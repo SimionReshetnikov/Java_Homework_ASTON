@@ -1,9 +1,9 @@
-package org.aston.homework_four.test_controller;
+package org.aston.homework_five.test_controller;
 
-import org.aston.homework_four.DTO.request.UserRequestDto;
-import org.aston.homework_four.DTO.response.UserResponseDto;
-import org.aston.homework_four.controller.UserController;
-import org.aston.homework_four.service.UserService;
+import org.aston.homework_five.DTO.request.UserRequestDto;
+import org.aston.homework_five.DTO.response.UserResponseDto;
+import org.aston.homework_five.controller.UserController;
+import org.aston.homework_five.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;

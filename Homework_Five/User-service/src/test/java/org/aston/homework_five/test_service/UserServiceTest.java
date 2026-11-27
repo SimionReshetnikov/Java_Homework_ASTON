@@ -1,10 +1,10 @@
-package org.aston.homework_four.test_service;
+package org.aston.homework_five.test_service;
 
-import org.aston.homework_four.DTO.request.UserRequestDto;
-import org.aston.homework_four.DTO.response.UserResponseDto;
-import org.aston.homework_four.model.User;
-import org.aston.homework_four.repository.UserRepository;
-import org.aston.homework_four.service.UserService;
+import org.aston.homework_five.DTO.request.UserRequestDto;
+import org.aston.homework_five.DTO.response.UserResponseDto;
+import org.aston.homework_five.model.User;
+import org.aston.homework_five.repository.UserRepository;
+import org.aston.homework_five.service.UserService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
