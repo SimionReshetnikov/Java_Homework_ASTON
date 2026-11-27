@@ -1,4 +1,4 @@
-package org.example;
+package org.aston.homework_five;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

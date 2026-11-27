@@ -1,4 +1,4 @@
-package org.example.config;
+package org.aston.homework_five.config;
 
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.common.serialization.StringDeserializer;
