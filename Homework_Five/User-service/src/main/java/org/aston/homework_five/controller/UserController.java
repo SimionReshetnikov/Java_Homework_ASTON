@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import org.aston.homework_five.DTO.request.UserRequestDto;
 import org.aston.homework_five.DTO.response.UserResponseDto;
 import org.aston.homework_five.service.UserService;
+import org.aston.homework_five.service.exception.EventPublishingException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -25,7 +26,12 @@ public class UserController {
 
     @PostMapping
     public ResponseEntity<UserResponseDto> createUser(@Valid @RequestBody UserRequestDto userRequestDTO) {
-        UserResponseDto result = userService.saveUser(userRequestDTO);
+        UserResponseDto result;
+        try {
+            result = userService.saveUser(userRequestDTO);
+        } catch (EventPublishingException ex) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
@@ -48,9 +54,18 @@ public class UserController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteUser(@PathVariable long id) {
-        if (userService.deleteUser(id)) {
+        boolean result;
+
+        try {
+            result = userService.deleteUser(id);
+        } catch (EventPublishingException ex) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
+        }
+
+        if (result) {
             return ResponseEntity.noContent().build();
         }
+
         return ResponseEntity.notFound().build();
     }
 }
