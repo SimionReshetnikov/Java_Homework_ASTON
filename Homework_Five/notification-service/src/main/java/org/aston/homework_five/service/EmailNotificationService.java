@@ -40,6 +40,7 @@ public class EmailNotificationService {
         message.setSubject(subject);
         message.setText(text);
 
+        LOGGER.info("Пытаюсь отправить письмо на {}", email);
         mailSender.send(message);
         LOGGER.info("Письмо ({}) успешно отправлено на адрес {}", operation, email);
     }

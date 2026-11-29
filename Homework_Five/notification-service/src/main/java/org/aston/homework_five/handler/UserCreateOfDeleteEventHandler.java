@@ -9,7 +9,7 @@ import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
 @Component
-@KafkaListener(topics = "user-create-or-delete-events-topic")
+@KafkaListener(topics = "${app.kafka.topic}")
 public class UserCreateOfDeleteEventHandler {
     private static final Logger LOGGER = LoggerFactory.getLogger(UserCreateOfDeleteEventHandler.class);
     private final EmailNotificationService emailNotificationService;
