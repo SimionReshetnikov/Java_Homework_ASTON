@@ -1,5 +1,7 @@
 package org.aston.homework_four.controller;
 
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.aston.homework_four.DTO.request.UserRequestDto;
 import org.aston.homework_four.DTO.response.UserResponseDto;
@@ -23,31 +25,41 @@ public class UserController {
         this.userService = userService;
     }
 
+    @Tag(name = "POST", description = "POST-методы User API")
     @PostMapping
     public ResponseEntity<UserResponseDto> createUser(@Valid @RequestBody UserRequestDto userRequestDTO) {
         UserResponseDto result = userService.saveUser(userRequestDTO);
         return ResponseEntity.status(HttpStatus.CREATED).body(result);
     }
 
+    @Tag(name = "PUT", description = "PUT-методы User API")
     @PutMapping("/{id}")
-    public ResponseEntity<UserResponseDto> updateUser(@PathVariable long id, @Valid @RequestBody UserRequestDto userUpdate) {
+    public ResponseEntity<UserResponseDto> updateUser(@Parameter(description = "Id пользователя, данные которого нужно изменить",
+                                                                  required = true)
+                                                          @PathVariable long id,
+                                                      @Valid @RequestBody UserRequestDto userUpdate) {
         return userService.updateUser(id, userUpdate).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @Tag(name = "GET", description = "GET-методы User API")
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDto> findById(@PathVariable long id) {
+    public ResponseEntity<UserResponseDto> findById(@Parameter(description = "Id пользователя", required = true)
+                                                        @PathVariable long id) {
         return userService.findById(id).map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @Tag(name = "GET", description = "GET-методы User API")
     @GetMapping
     public List<UserResponseDto> findAll() {
         return userService.findAll();
     }
 
+    @Tag(name = "DELETE", description = "DELETE-методы User API")
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUser(@PathVariable long id) {
+    public ResponseEntity<Void> deleteUser(@Parameter(description = "Id пользователя", required = true)
+                                               @PathVariable long id) {
         if (userService.deleteUser(id)) {
             return ResponseEntity.noContent().build();
         }
