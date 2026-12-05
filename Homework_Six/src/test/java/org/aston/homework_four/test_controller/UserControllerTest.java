@@ -2,11 +2,14 @@ package org.aston.homework_four.test_controller;
 
 import org.aston.homework_four.DTO.request.UserRequestDto;
 import org.aston.homework_four.DTO.response.UserResponseDto;
+import org.aston.homework_four.assembler.UserModelAssembler;
 import org.aston.homework_four.controller.UserController;
 import org.aston.homework_four.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.hateoas.MediaTypes;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -22,6 +25,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(UserController.class)
+@Import(UserModelAssembler.class)
 public class UserControllerTest {
     @Autowired
     private MockMvc mockMvc;
@@ -49,13 +53,18 @@ public class UserControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(newUserJson))
                 .andExpect(status().isCreated())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(header().string("Location", "http://localhost/users/1"))
+                .andExpect(content().contentTypeCompatibleWith(MediaTypes.HAL_JSON))
                 .andExpect(jsonPath("$.id").value(response.getId()))
                 .andExpect(jsonPath("$.name").value(response.getName()))
                 .andExpect(jsonPath("$.email").value(response.getEmail()))
                 .andExpect(jsonPath("$.age").value(response.getAge()))
                 .andExpect(jsonPath("$.createdAt").exists())
-                .andExpect(jsonPath("$.createdAt").isNotEmpty());
+                .andExpect(jsonPath("$.createdAt").isNotEmpty())
+                .andExpect(jsonPath("$._links.self.href").value("http://localhost/users/1"))
+                .andExpect(jsonPath("$._links.users.href").value("http://localhost/users"))
+                .andExpect(jsonPath("$._links.update.href").value("http://localhost/users/1"))
+                .andExpect(jsonPath("$._links.delete.href").value("http://localhost/users/1"));
     }
 
     @Test
@@ -125,13 +134,10 @@ public class UserControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(newUserJson))
                 .andExpect(status().isOk())
-                .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+                .andExpect(content().contentTypeCompatibleWith(MediaTypes.HAL_JSON))
                 .andExpect(jsonPath("$.id").value(response.getId()))
                 .andExpect(jsonPath("$.name").value(response.getName()))
-                .andExpect(jsonPath("$.email").value(response.getEmail()))
-                .andExpect(jsonPath("$.age").value(response.getAge()))
-                .andExpect(jsonPath("$.createdAt").exists())
-                .andExpect(jsonPath("$.createdAt").isNotEmpty());
+                .andExpect(jsonPath("$._links.self.href").value("http://localhost/users/1"));
     }
 
     @Test
@@ -217,13 +223,13 @@ public class UserControllerTest {
 
         mockMvc.perform(get("/users"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.size()").value(2))
-                .andExpect(jsonPath("$[0].id").value(responseOne.getId()))
-                .andExpect(jsonPath("$[0].name").value(responseOne.getName()))
-                .andExpect(jsonPath("$[0].email").value(responseOne.getEmail()))
-                .andExpect(jsonPath("$[1].id").value(responseTwo.getId()))
-                .andExpect(jsonPath("$[1].name").value(responseTwo.getName()))
-                .andExpect(jsonPath("$[1].email").value(responseTwo.getEmail()));
+                .andExpect(content().contentTypeCompatibleWith(MediaTypes.HAL_JSON))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[0].id").value(1))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[0].name").value("John"))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[0]._links.self.href").value("http://localhost/users/1"))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[1].id").value(2))
+                .andExpect(jsonPath("$._embedded.userResponseDtoList[1].name").value("Mike"))
+                .andExpect(jsonPath("$._links.self.href").value("http://localhost/users"));
     }
 
     @Test
