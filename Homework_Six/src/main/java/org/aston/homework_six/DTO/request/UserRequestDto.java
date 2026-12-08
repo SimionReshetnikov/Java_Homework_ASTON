@@ -1,4 +1,4 @@
-package org.aston.homework_four.DTO.request;
+package org.aston.homework_six.DTO.request;
 
 import jakarta.validation.constraints.*;
 

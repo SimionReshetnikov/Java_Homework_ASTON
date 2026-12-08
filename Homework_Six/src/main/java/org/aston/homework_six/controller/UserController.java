@@ -1,17 +1,16 @@
-package org.aston.homework_four.controller;
+package org.aston.homework_six.controller;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.aston.homework_four.DTO.request.UserRequestDto;
-import org.aston.homework_four.DTO.response.UserResponseDto;
-import org.aston.homework_four.assembler.UserModelAssembler;
-import org.aston.homework_four.service.UserService;
+import org.aston.homework_six.DTO.request.UserRequestDto;
+import org.aston.homework_six.DTO.response.UserResponseDto;
+import org.aston.homework_six.assembler.UserModelAssembler;
+import org.aston.homework_six.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.IanaLinkRelations;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +18,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.linkTo;
-import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController
 @RequestMapping("/users")

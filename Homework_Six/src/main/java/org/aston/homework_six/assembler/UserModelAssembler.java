@@ -1,7 +1,7 @@
-package org.aston.homework_four.assembler;
+package org.aston.homework_six.assembler;
 
-import org.aston.homework_four.DTO.response.UserResponseDto;
-import org.aston.homework_four.controller.UserController;
+import org.aston.homework_six.DTO.response.UserResponseDto;
+import org.aston.homework_six.controller.UserController;
 import org.springframework.hateoas.CollectionModel;
 import org.springframework.hateoas.EntityModel;
 import org.springframework.hateoas.server.RepresentationModelAssembler;

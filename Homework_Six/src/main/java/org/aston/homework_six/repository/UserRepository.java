@@ -1,6 +1,6 @@
-package org.aston.homework_four.repository;
+package org.aston.homework_six.repository;
 
-import org.aston.homework_four.model.User;
+import org.aston.homework_six.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {

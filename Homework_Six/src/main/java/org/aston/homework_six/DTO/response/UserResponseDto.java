@@ -1,4 +1,4 @@
-package org.aston.homework_four.DTO.response;
+package org.aston.homework_six.DTO.response;
 
 import java.time.LocalDateTime;
 

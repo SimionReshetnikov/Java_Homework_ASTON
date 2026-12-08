@@ -1,10 +1,10 @@
-package org.aston.homework_four.service;
+package org.aston.homework_six.service;
 
 import jakarta.transaction.Transactional;
-import org.aston.homework_four.DTO.request.UserRequestDto;
-import org.aston.homework_four.DTO.response.UserResponseDto;
-import org.aston.homework_four.model.User;
-import org.aston.homework_four.repository.UserRepository;
+import org.aston.homework_six.DTO.request.UserRequestDto;
+import org.aston.homework_six.DTO.response.UserResponseDto;
+import org.aston.homework_six.model.User;
+import org.aston.homework_six.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;

@@ -1,4 +1,4 @@
-package org.aston.homework_four.model;
+package org.aston.homework_six.model;
 
 import jakarta.persistence.*;
 
