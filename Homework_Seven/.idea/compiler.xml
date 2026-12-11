@@ -8,6 +8,7 @@
         <outputRelativeToContentRoot value="true" />
         <module name="User-service" />
         <module name="core" />
+        <module name="config-service" />
         <module name="eureka-server" />
         <module name="notification-service" />
         <module name="GatewayAPI" />
