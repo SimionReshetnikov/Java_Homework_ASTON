@@ -1,6 +1,7 @@
 package org.aston.homework_five_test;
 
-import org.aston.homework_five.Main;
+import org.aston.core.UserEvent;
+import org.aston.homework_five.NotificationServiceApplication;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,7 +22,28 @@ import static org.mockito.ArgumentMatchers.argThat;
 import static org.mockito.Mockito.timeout;
 import static org.mockito.Mockito.verify;
 
-@SpringBootTest(classes = Main.class)
+@SpringBootTest(
+        classes = NotificationServiceApplication.class,
+        properties = {
+                "spring.cloud.config.enabled=false",
+                "spring.config.import=",
+                "spring.autoconfigure.exclude=org.springframework.cloud.config.client.ConfigServerConfigDataAutoConfiguration",
+                "spring.kafka.bootstrap-servers=localhost:9092",
+                "spring.kafka.consumer.bootstrap-servers=localhost:9092",
+                "spring.kafka.consumer.group-id=test-group",
+                "spring.kafka.consumer.auto-offset-reset=earliest",
+                "spring.kafka.consumer.key-deserializer=org.apache.kafka.common.serialization.StringDeserializer",
+                "spring.kafka.consumer.value-deserializer=org.springframework.kafka.support.serializer.JsonDeserializer",
+                "spring.kafka.consumer.properties.spring.json.trusted.packages=org.aston.core",
+                "spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer",
+                "spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer",
+                "app.kafka.topic=user-create-or-delete-test-events-topic",
+                "spring.mail.host=localhost",
+                "spring.mail.port=25",
+                "spring.mail.username=test@example.com",
+                "spring.mail.password=test-password"
+        }
+)
 @Testcontainers
 public class EmailNotificationIntegrationTest {
     private static final String TEST_TOPIC = "user-create-or-delete-test-events-topic";

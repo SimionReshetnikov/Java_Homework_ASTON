@@ -2,6 +2,7 @@ package org.aston.homework_five.test_service;
 
 import org.aston.homework_five.DTO.request.UserRequestDto;
 import org.aston.homework_five.DTO.response.UserResponseDto;
+import org.aston.homework_five.UserServiceApplication;
 import org.aston.homework_five.model.User;
 import org.aston.homework_five.repository.UserRepository;
 import org.aston.homework_five.service.UserService;
@@ -24,7 +25,24 @@ import java.util.concurrent.ExecutionException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@SpringBootTest
+@SpringBootTest(
+        classes = UserServiceApplication.class,
+        properties = {
+                "spring.cloud.config.enabled=false",
+                "spring.config.import=",
+                "spring.autoconfigure.exclude=org.springframework.cloud.config.client.ConfigServerConfigDataAutoConfiguration",
+                // Заглушки для Kafka Producer (чтобы KafkaConfig создался)
+                "spring.kafka.producer.bootstrap-servers=localhost:9092",
+                "spring.kafka.producer.key-serializer=org.apache.kafka.common.serialization.StringSerializer",
+                "spring.kafka.producer.value-serializer=org.springframework.kafka.support.serializer.JsonSerializer",
+                "spring.kafka.producer.acks=all",
+                "spring.kafka.producer.properties.delivery.timeout.ms=60000",
+                "spring.kafka.producer.properties.linger.ms=0",
+                "spring.kafka.producer.properties.request.timeout.ms=30000",
+                "spring.kafka.producer.properties.enable.idempotence=true",
+                "spring.kafka.producer.properties.max.in.flight.requests.per.connection=5"
+        }
+)
 @Testcontainers
 public class UserServiceTest {
     @Container
