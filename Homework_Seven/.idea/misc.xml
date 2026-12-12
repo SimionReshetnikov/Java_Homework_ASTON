@@ -6,9 +6,9 @@
       <list>
         <option value="$PROJECT_DIR$/User-service/pom.xml" />
         <option value="$PROJECT_DIR$/notification-service/pom.xml" />
-        <option value="$PROJECT_DIR$/core/pom.xml" />
         <option value="$PROJECT_DIR$/GatewayAPI/pom.xml" />
         <option value="$PROJECT_DIR$/eureka-server/pom.xml" />
+        <option value="$PROJECT_DIR$/core/pom.xml" />
         <option value="$PROJECT_DIR$/config-service/pom.xml" />
       </list>
     </option>
