@@ -10,4 +10,4 @@ spring:
         git:
           uri: https://github.com/SimionReshetnikov/Java_Homework_ASTON
           default-label: main
-          search-paths: homework_seven/config-repo
+          search-paths: homework-seven/config-repo

@@ -19,6 +19,7 @@
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="GatewayAPI" options="-parameters" />
       <module name="User-service" options="-parameters" />
+      <module name="config-service" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
       <module name="notification-service" options="-parameters" />
     </option>

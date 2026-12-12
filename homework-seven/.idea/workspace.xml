@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="c15b6574-1a1b-4a1e-9d91-fedcbeb285eb" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/../Homework_Seven/core/src/main/java/org/aston/core/UserEvent.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/GatewayAPI/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/User-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/User-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/java/org/aston/homework_five/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/java/org/aston/homework_five/UserServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/java/org/aston/homework_five/config/KafkaConfig.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/java/org/aston/homework_five/config/KafkaConfig.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/User-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/config-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/config-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/config-service/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/config-service/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/config-service/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/config-service/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/core/target/generated-sources/annotations/UserEvent.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/eureka-server/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/eureka-server/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/eureka-server/src/main/resources/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/eureka-server/src/main/resources/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/eureka-server/target/classes/application.yml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/eureka-server/target/classes/application.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/${project.build.directory}/classes/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/notification-service/pom.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/main/java/org/aston/homework_five/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/main/java/org/aston/homework_five/NotificationServiceApplication.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/main/resources/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/main/resources/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/test/java/org/aston/homework_five_test/EmailNotificationIntegrationTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/notification-service/src/test/java/org/aston/homework_five_test/EmailNotificationIntegrationTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Homework_Seven/notification-service/target/classes/application.properties" beforeDir="false" afterPath="$PROJECT_DIR$/../Homework_Seven/notification-service/target/classes/application.properties" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/homework-seven.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "customColor": "",
+  "associatedIndex": 7
+}]]></component>
+  <component name="ProjectId" id="3NMofeIAh9JTctj8WhUrhmvQjeX" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "homework__seven",
+    "kotlin-language-version-configured": "true"
+  }
+}]]></component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="c15b6574-1a1b-4a1e-9d91-fedcbeb285eb" name="Changes" comment="" />
+      <created>1797066403072</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1797066403072</updated>
+    </task>
+    <servers />
+  </component>
+</project>

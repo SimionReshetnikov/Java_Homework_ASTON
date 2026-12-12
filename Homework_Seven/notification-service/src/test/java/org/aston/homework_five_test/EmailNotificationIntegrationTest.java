@@ -1,6 +1,5 @@
 package org.aston.homework_five_test;
 
-import org.aston.core.UserEvent;
 import org.aston.homework_five.Main;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
