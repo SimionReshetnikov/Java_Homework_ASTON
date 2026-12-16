@@ -1,4 +1,0 @@
-org\aston\homework_five\config\KafkaConfig.class
-org\aston\homework_five\NotificationServiceApplication.class
-org\aston\homework_five\handler\UserCreateOfDeleteEventHandler.class
-org\aston\homework_five\service\EmailNotificationService.class
